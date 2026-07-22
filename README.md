@@ -6,9 +6,24 @@ A personal learning repository exploring the **Travelling Salesman Problem (TSP)
 
 ## About This Repository
 
-This repository is built as a **learning project** to understand and implement various approaches to solving the Travelling Salesman Problem (TSP). The focus is on comparing different optimization algorithms and visualizing the results interactively.
+This repository is built as a **learning project** to understand, implement, and compare various algorithmic approaches to solving the Travelling Salesman Problem (TSP).
 
-The problem is contextualized around route optimization — finding the most efficient path that visits a set of locations exactly once and returns to the starting point, minimizing total travel distance or cost.
+TSP is a well-known NP-hard problem that asks: *given a list of locations and the distances between them, what is the shortest possible route that visits each location exactly once and returns to the origin?* Despite its simple formulation, TSP is computationally challenging at scale and serves as a benchmark for many optimization techniques.
+
+The problem in this project is contextualized around **real-world route optimization** — specifically modeling how a vehicle or agent can efficiently traverse a set of geographic points, minimizing total travel distance or cost. This has direct applications in logistics, delivery systems, urban planning, and waste management routing.
+
+---
+
+## Background: Why TSP Matters
+
+The Travelling Salesman Problem has been studied for over a century and remains one of the most well-researched problems in combinatorial optimization. Its importance spans multiple domains:
+
+- **Logistics and supply chain**: Optimizing delivery routes reduces operational costs and fuel consumption.
+- **Network design**: TSP formulations appear in circuit board drilling, DNA sequencing, and data center routing.
+- **Operations research**: TSP is a standard testbed for benchmarking exact, heuristic, and metaheuristic algorithms.
+- **Machine learning**: Recent work has explored neural approaches (Pointer Networks, Graph Neural Networks) to approximate TSP solutions.
+
+Understanding TSP and its solution strategies provides a strong foundation for tackling broader combinatorial optimization problems.
 
 ---
 
@@ -17,8 +32,8 @@ The problem is contextualized around route optimization — finding the most eff
 ```
 TPS-Optimization-Route/
 │
-├── Comparison TSP v3.ipynb          # Main notebook: algorithm comparison & analysis
-├── interactive_map_comparison.html  # Interactive map visualization of TSP routes
+├── Comparison TSP v3.ipynb          # Main notebook: algorithm implementation & comparison
+├── interactive_map_comparison.html  # Interactive map visualization of route outputs
 └── README.md
 ```
 
@@ -26,26 +41,66 @@ TPS-Optimization-Route/
 
 ## Algorithms Explored
 
-The notebook (`Comparison TSP v3.ipynb`) compares multiple approaches to solving TSP, including:
+The notebook (`Comparison TSP v3.ipynb`) implements and compares multiple approaches to solving TSP. Each algorithm represents a different paradigm in optimization:
 
-- **Nearest Neighbor Heuristic** — greedy approach as baseline
-- **Genetic Algorithm (GA)** — evolutionary-based optimization
-- **Simulated Annealing (SA)** — probabilistic technique inspired by metallurgy
-- **Other heuristic/metaheuristic methods** (as explored in the notebook)
+### 1. Nearest Neighbor Heuristic (Greedy)
+A simple constructive heuristic that starts at a node and repeatedly visits the closest unvisited node. It is fast and easy to implement, but often yields suboptimal solutions. Used here as a **baseline** for comparison.
 
-Each algorithm is evaluated based on route quality (total distance) and computational behavior.
+- Time complexity: O(n^2)
+- Pros: Simple, fast
+- Cons: Greedy choices lead to poor long-term decisions
+
+### 2. Genetic Algorithm (GA)
+An evolutionary metaheuristic inspired by natural selection. A population of candidate routes evolves over generations through selection, crossover, and mutation operators. GA explores the solution space broadly and is capable of escaping local optima.
+
+- Pros: Good global exploration, flexible
+- Cons: Requires careful tuning of hyperparameters (population size, mutation rate, generations)
+
+### 3. Simulated Annealing (SA)
+A probabilistic local search algorithm inspired by the annealing process in metallurgy. SA accepts worse solutions with a probability that decreases over time (controlled by a "temperature" parameter), allowing it to escape local optima early in the search.
+
+- Pros: Strong local search, theoretically converges to global optimum
+- Cons: Sensitive to cooling schedule; slow convergence if not tuned properly
+
+### 4. Other Heuristic / Metaheuristic Methods
+Additional methods and variations may be explored within the notebook, including route improvement techniques such as 2-opt and 3-opt local search, which iteratively swap edges to improve an existing tour.
+
+---
+
+## Evaluation and Comparison
+
+Each algorithm is evaluated across the following dimensions:
+
+| Metric | Description |
+|---|---|
+| Total Route Distance | Sum of distances across the complete tour |
+| Convergence Behavior | How solution quality improves over iterations |
+| Computation Time | Wall-clock time to reach final solution |
+| Route Visualization | Spatial comparison of paths on an interactive map |
+
+Results are visualized both numerically (in the notebook) and spatially (in the HTML map), enabling a holistic comparison of algorithm performance.
 
 ---
 
 ## Interactive Visualization
 
-The `interactive_map_comparison.html` file provides an **interactive map** to visually compare routes generated by different algorithms — making it easy to see how each method performs spatially.
+The `interactive_map_comparison.html` file provides an **interactive map** built with Folium that overlays the routes generated by each algorithm on a geographic map. This allows direct visual inspection of how different approaches traverse the same set of nodes.
 
-> Open the `.html` file in any browser to explore the visualization.
+To use it, simply open the `.html` file in any modern web browser — no additional dependencies required.
 
 ---
 
 ## How to Run
+
+### Prerequisites
+
+Ensure you have Python 3.8+ installed along with the following libraries:
+
+```bash
+pip install numpy pandas matplotlib folium
+```
+
+### Running the Notebook
 
 1. Clone this repository:
    ```bash
@@ -53,26 +108,43 @@ The `interactive_map_comparison.html` file provides an **interactive map** to vi
    cd TPS-Optimization-Route
    ```
 
-2. Open the notebook:
+2. Launch Jupyter Notebook:
    ```bash
    jupyter notebook "Comparison TSP v3.ipynb"
    ```
-   Or open directly in **Google Colab** by uploading the `.ipynb` file.
 
-3. Install dependencies if needed:
-   ```bash
-   pip install numpy pandas matplotlib folium
-   ```
+   Alternatively, upload the `.ipynb` file directly to **Google Colab** for a cloud-based environment without local setup.
+
+3. Run all cells sequentially to reproduce the algorithm comparisons and generate the interactive map output.
+
+---
+
+## Key Concepts and References
+
+For those new to TSP or the algorithms used here, the following concepts are foundational:
+
+- **Combinatorial Optimization**: Optimization over discrete solution spaces, where exact methods become infeasible at large scales.
+- **NP-Hard Problems**: Problems for which no polynomial-time exact algorithm is known; TSP is a canonical example.
+- **Heuristics vs. Metaheuristics**: Heuristics provide good-enough solutions quickly; metaheuristics (GA, SA) add mechanisms to avoid local optima.
+- **Greedy Algorithms**: Make locally optimal choices at each step; useful as baselines but rarely globally optimal.
+- **Local Search**: Iteratively improve a solution by making small modifications (e.g., 2-opt swaps).
+
+Relevant literature:
+- Applegate, D. et al. (2006). *The Traveling Salesman Problem: A Computational Study*. Princeton University Press.
+- Kirkpatrick, S. et al. (1983). *Optimization by Simulated Annealing*. Science, 220(4598), 671–680.
+- Holland, J. H. (1975). *Adaptation in Natural and Artificial Systems*. University of Michigan Press.
 
 ---
 
 ## Acknowledgement
 
-This project was developed as part of a personal learning journey in combinatorial optimization.
+This project was developed as part of a personal learning journey in combinatorial optimization and algorithm design.
 
-The **core logic, problem framing, algorithm selection, and analytical thinking** were developed independently — starting from my own understanding of how TSP works and how different optimization strategies approach the problem.
+The **core logic, problem framing, algorithm selection, parameter tuning decisions, and analytical thinking** behind this project were developed independently. The learning process started from first principles — understanding the problem mathematically, studying algorithm behaviors, and reasoning through trade-offs before writing any code.
 
-**AI assistance** (specifically generative AI tools) was used in certain parts to help generate boilerplate and generic code segments (e.g., utility functions, visualization scaffolding). However, the fundamental approach, decision-making process, and learning intent behind this project are entirely my own.
+**AI assistance** (specifically generative AI tools) was used selectively in certain parts of the implementation to help generate boilerplate, generic utility functions, and visualization scaffolding. The AI did not define the approach or the analytical direction — it was used as a productivity tool after the logic was already established.
+
+> The logic came first. AI only helped write parts of it faster.
 
 ---
 
@@ -86,4 +158,4 @@ Undergraduate Student — Information Systems
 
 ## License
 
-This repository is for educational purposes. Feel free to explore and learn from it.
+This repository is for educational purposes. Feel free to explore, fork, and learn from it.
