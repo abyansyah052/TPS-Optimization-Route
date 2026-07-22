@@ -74,11 +74,9 @@ The **core logic, problem framing, algorithm selection, and analytical thinking*
 
 **AI assistance** (specifically generative AI tools) was used in certain parts to help generate boilerplate and generic code segments (e.g., utility functions, visualization scaffolding). However, the fundamental approach, decision-making process, and learning intent behind this project are entirely my own.
 
-> *"I figured out the logic first — AI just helped me write it faster."*
-
 ---
 
-## 👤 Author
+## Author
 
 **Abyansyah Dewanto**
 Undergraduate Student — Information Systems
@@ -86,6 +84,6 @@ Undergraduate Student — Information Systems
 
 ---
 
-## 📄 License
+## License
 
 This repository is for educational purposes. Feel free to explore and learn from it.
